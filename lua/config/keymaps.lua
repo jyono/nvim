@@ -1,10 +1,12 @@
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
-vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
-vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
-vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
-vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+-- <C-S-*> needs a terminal that sends Shift distinctly (kitty keyboard protocol).
+-- Plain <C-l> stays the Nvim default: redraw, clear search, clear multicursors.
+vim.keymap.set('n', '<C-S-h>', '<C-w>h', { desc = 'Move focus to the left window' })
+vim.keymap.set('n', '<C-S-j>', '<C-w>j', { desc = 'Move focus to the lower window' })
+vim.keymap.set('n', '<C-S-k>', '<C-w>k', { desc = 'Move focus to the upper window' })
+vim.keymap.set('n', '<C-S-l>', '<C-w>l', { desc = 'Move focus to the right window' })
 
 vim.keymap.set('n', '<leader>tf', function() Snacks.terminal(nil, { win = { position = 'float' } }) end, { desc = 'Toggle floating terminal' })
 

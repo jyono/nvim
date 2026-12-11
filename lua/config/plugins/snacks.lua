@@ -55,6 +55,22 @@ return {
 
       local picker = Snacks.picker
 
+      -- rg treats a non-tty stdin as the search input. Snacks closes stdin, libuv
+      -- points it at /dev/null, and live grep returns nothing unless a path is passed.
+      local function with_grep_dir(opts)
+        opts = vim.deepcopy(opts or {})
+        if not opts.buffers and not opts.rtp and not (opts.dirs and #opts.dirs > 0) then
+          opts.dirs = { opts.cwd or vim.uv.cwd() or '.' }
+        end
+        return opts
+      end
+      for _, name in ipairs({ 'grep', 'grep_word' }) do
+        local orig = picker[name]
+        picker[name] = function(opts)
+          return orig(with_grep_dir(opts))
+        end
+      end
+
       local function explorer_toggle()
         local current = Snacks.picker.current
         if current and current.opts.source == 'explorer' then

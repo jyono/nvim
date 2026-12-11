@@ -1,6 +1,6 @@
-vim.api.nvim_create_autocmd('TextYankPost', {
-  group = vim.api.nvim_create_augroup('config-highlight-yank', { clear = true }),
-  callback = function() vim.hl.on_yank() end,
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
+  group = vim.api.nvim_create_augroup('config-highlight-edit', { clear = true }),
+  callback = function() vim.hl.hl_op() end,
 })
 
 -- Untrusted READMEs can embed vim modelines; don't execute them on markdown.
